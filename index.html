@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">🌱</span>
+      <h1 class="app-title">Habit Builder</h1>
+    </div>
+    <div class="header-right">
+      <button id="themeToggleBtn" class="btn btn-icon" title="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <main class="container">
+
+    <!-- ===== MOTIVATION QUOTE SECTION ===== -->
+    <section class="quote-section card" id="quoteSection">
+      <p id="quoteText" class="quote-text">Click the button to get inspired ✨</p>
+      <p id="quoteAuthor" class="quote-author"></p>
+      <button id="refreshQuoteBtn" class="btn btn-secondary">🔄 New Quote</button>
+    </section>
+
+    <!-- ===== DASHBOARD STATS ===== -->
+    <section class="stats-section">
+      <div class="stat-card" id="statTotal">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total Habits</span>
+      </div>
+      <div class="stat-card" id="statCompleted">
+        <span class="stat-number" id="completedCount">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card" id="statPending">
+        <span class="stat-number" id="pendingCount">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card" id="statStreak">
+        <span class="stat-number" id="streakCount">0</span>
+        <span class="stat-label">🔥 Streak Days</span>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <section class="progress-section card">
+      <div class="progress-header">
+        <span class="progress-label">Today's Progress</span>
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+      <p id="progressMessage" class="progress-message">Add some habits to get started!</p>
+    </section>
+
+    <!-- ===== ADD / EDIT HABIT FORM ===== -->
+    <section class="form-section card">
+      <h2 class="section-title" id="formTitle">➕ Add New Habit</h2>
+      <form id="habitForm" novalidate>
+        <div class="form-row">
+          <input
+            type="text"
+            id="habitInput"
+            class="form-input"
+            placeholder="e.g. Drink Water, Read 20 Minutes..."
+            maxlength="60"
+            autocomplete="off"
+          />
+          <select id="habitCategory" class="form-select">
+            <option value="health">💪 Health</option>
+            <option value="mind">📚 Mind</option>
+            <option value="productivity">⚡ Productivity</option>
+            <option value="lifestyle">🌿 Lifestyle</option>
+          </select>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Habit</button>
+        </div>
+        <!-- Error message shown dynamically -->
+        <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+        <!-- Hidden field used when editing -->
+        <input type="hidden" id="editingId" value="" />
+      </form>
+
+      <!-- ===== HABIT SUGGESTIONS ===== -->
+      <div class="suggestions-wrapper">
+        <p class="suggestions-label">💡 Top 30 Life Habits — click to add instantly:</p>
+        <div id="suggestionsList" class="suggestions-list">
+          <!-- Suggestion chips are injected here by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FILTER BUTTONS ===== -->
+    <section class="filter-section">
+      <button class="btn btn-filter active" data-filter="all">All</button>
+      <button class="btn btn-filter" data-filter="pending">Pending</button>
+      <button class="btn btn-filter" data-filter="completed">Completed</button>
+    </section>
+
+    <!-- ===== HABITS LIST ===== -->
+    <section class="habits-section">
+      <div id="habitsList" class="habits-list">
+        <!-- Habit cards are injected here by JavaScript -->
+      </div>
+      <p id="emptyMsg" class="empty-msg">No habits yet. Add your first habit above! 🚀</p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Habit Builder &copy; 2025 — Built with Vanilla JS 🍦</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
